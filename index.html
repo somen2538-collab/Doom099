@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chief Pi — Good things, delivered digitally</title>
+  <meta name="description" content="Chief Pi — instant digital gift cards for gaming, streaming, shopping, food and travel. Fast delivery and friendly support." />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <script src="keygate-config.js"></script>
+  <script src="site-guard.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="Chief Pi home">
+        <img class="brand-mark" src="assets/logo.svg" alt="" width="40" height="40" />
+        <span class="brand-text">
+          <strong>Chief Pi</strong>
+          <small>Digital goods</small>
+        </span>
+      </a>
+
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M10.5 3a7.5 7.5 0 1 0 4.55 13.46l4.24 4.24a1 1 0 0 0 1.42-1.42l-4.24-4.24A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z" fill="currentColor"/>
+        </svg>
+        <input id="search" type="search" placeholder="Search gift cards, brands, categories…" autocomplete="off" aria-label="Search gift cards" />
+      </div>
+
+      <details class="site-menu" id="siteMenu">
+        <summary class="menu-trigger" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.8" /></svg>
+        </summary>
+        <nav class="menu-panel" aria-label="Site menu">
+          <a href="profile.html">Profile</a>
+          <a href="#bannerSlider">News</a>
+          <a href="#catalog">Tools</a>
+          <button type="button" data-menu-message="Settings page is not available yet.">Settings</button>
+          <a href="#site-footer">About Us</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-fx" aria-hidden="true">
+        <span class="hero-orbit orbit-one"><i></i></span>
+        <span class="hero-orbit orbit-two"><i></i></span>
+        <span class="hero-mote mote-one">✦</span>
+        <span class="hero-mote mote-two">✧</span>
+        <span class="hero-mote mote-three">✦</span>
+        <span class="hero-bubble bubble-one"></span>
+        <span class="hero-bubble bubble-two"></span>
+        <span class="hero-bubble bubble-three"></span>
+        <span class="hero-bubble bubble-four"></span>
+      </div>
+      <div class="ocean-scene" aria-hidden="true">
+        <svg class="ocean-waves" viewBox="0 0 1440 250" preserveAspectRatio="none">
+          <path class="wave-back" d="M0 92 C120 68 205 115 330 96 S550 72 690 97 S910 116 1045 91 S1280 73 1440 98 L1440 250 L0 250Z" />
+          <path class="wave-mid" d="M0 130 C155 106 235 151 380 132 S625 109 760 135 S1000 155 1150 130 S1320 111 1440 134 L1440 250 L0 250Z" />
+          <path class="wave-front" d="M0 169 C130 146 260 185 405 168 S640 147 790 173 S1030 193 1170 167 S1330 150 1440 173 L1440 250 L0 250Z" />
+        </svg>
+        <svg class="pirate-ship" viewBox="0 0 300 220">
+          <g class="ship-bob">
+            <path class="ship-hull" d="M28 148H272L235 190H72Z" />
+            <path class="ship-deck" d="M67 137H233L261 148H39Z" />
+            <path class="ship-mast" d="M149 28V146" />
+            <path class="ship-sail sail-left" d="M141 57 78 129H141Z" />
+            <path class="ship-sail sail-right" d="M158 44 222 129H158Z" />
+            <path class="ship-sail sail-small" d="M141 83 108 129H141Z" />
+            <path class="ship-flag" d="M153 29 206 37 153 49Z" />
+            <circle class="flag-skull" cx="172" cy="37" r="4" />
+            <path class="flag-bones" d="m166 43 12-10m-12 0 12 10" />
+          </g>
+        </svg>
+        <span class="sea-spark spark-a">✦</span>
+        <span class="sea-spark spark-b">✦</span>
+      </div>
+      <div class="hero-copy">
+        <span class="eyebrow"><i></i> CHIEF PI · DIGITAL GIFTS</span>
+        <h1>Choose a gift.<br><span>Make their day.</span></h1>
+        <p>Browse digital gift cards for gaming, music, streaming, shopping, and more. Pick a favorite and we’ll help you get it delivered.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#catalog">Browse gift cards <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" id="heroTelegram" href="https://t.me/ChiefPiSupport" target="_blank" rel="noopener">Contact support</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="banner-slider" id="bannerSlider" aria-label="Featured offers" aria-roledescription="carousel">
+      <div class="slides" id="slides" aria-live="off"></div>
+      <div class="ad-progress" aria-hidden="true"><span id="adProgress"></span></div>
+    </section>
+
+    <section class="catalog" id="catalog">
+      <div class="catalog-head">
+        <div>
+          <span class="section-kicker">STEP 1 · CHOOSE A GIFT</span>
+          <h2>Browse digital gift cards</h2>
+          <p class="muted" id="resultCount">Loading…</p>
+        </div>
+        <label class="sort-wrap">
+          <span>Sort</span>
+          <select id="sort">
+            <option value="newest">Newest</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="category-bar">
+        <div class="category-heading">
+          <span>EXPLORE</span>
+          <strong>Shop by category</strong>
+        </div>
+        <div class="chips" id="chips" role="tablist" aria-label="Categories"></div>
+      </div>
+
+      <div class="catalog-layout">
+        <div class="product-results">
+          <div class="grid" id="grid"></div>
+          <div class="empty" id="empty" hidden>
+            <div class="empty-icon">⌕</div>
+            <h3>No cards found</h3>
+            <p>Try a different search or category.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.svg" alt="" width="32" height="32" />
+        <div>
+          <strong>Chief Pi</strong>
+          <p>Digital gift cards, delivered fast.</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#catalog">Catalog</a>
+        <a id="footerTelegram" href="https://t.me/ChiefPiSupport" target="_blank" rel="noopener">Telegram</a>
+        <a href="mailto:support@chiefpi.example">Email</a>
+      </div>
+    </div>
+    <p class="footer-note">© <span id="year"></span> Chief Pi. Gift card names and logos belong to their respective owners. This store is not affiliated with them.</p>
+  </footer>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" data-close aria-label="Close">×</button>
+      <div class="modal-brand" id="modalBrand"></div>
+      <div class="modal-body">
+        <span class="pill" id="modalCategory"></span>
+        <h2 id="modalTitle"></h2>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-meta" id="modalMeta"></div>
+        <div class="modal-price-row">
+          <div>
+            <span class="muted small">Price</span>
+            <div class="modal-price" id="modalPrice"></div>
+          </div>
+          <span class="stock" id="modalStock"></span>
+        </div>
+        <div class="modal-actions">
+          <a class="btn btn-primary" id="modalBuy" href="#" target="_blank" rel="noopener">Buy on Telegram</a>
+          <button class="btn btn-ghost" id="copyOrder" type="button">Copy order details</button>
+        </div>
+        <p class="fineprint">You’ll be redirected to Telegram to confirm availability, region and payment.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="supabase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
